@@ -1,0 +1,22 @@
+ServiceHub Task 1 — Data validation log
+Validation performed against supplied practice-data.csv and documented project rules.
+
+T01 | Normal supplied input (24 records)
+Expected: All 24 records accepted
+Observed: 24 valid records accepted
+Result: PASS
+Evidence: evidence/validation-log.txt
+
+T02 | Empty input
+Expected: Empty input identified; no records rendered
+Observed: 0 records; empty case identified
+Result: PASS
+Evidence: evidence/validation-log.txt
+
+T03 | Constraint violation (duration_min = 0)
+Expected: Invalid record rejected
+Observed: Invalid record rejected
+Result: PASS
+Evidence: evidence/validation-log.txt
+
+Note: Browser layout screenshots must be captured after opening the site with a local development server.

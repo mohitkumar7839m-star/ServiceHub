@@ -1,0 +1,4 @@
+test_id,test_case,expected,observed,pass_fail,evidence
+T01,Normal supplied input (24 records),All 24 records accepted,24 valid records accepted,PASS,evidence/validation-log.txt
+T02,Empty input,Empty input identified; no records rendered,0 records; empty case identified,PASS,evidence/validation-log.txt
+T03,Constraint violation (duration_min = 0),Invalid record rejected,Invalid record rejected,PASS,evidence/validation-log.txt

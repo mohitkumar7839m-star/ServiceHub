@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="ServiceHub is a fictional service directory built for a web development internship practice task.">
+  <title>ServiceHub | Find a service</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a class="brand" href="index.html" aria-label="ServiceHub home"><span class="brand-mark">S</span><span>Service<span class="brand-accent">Hub</span></span></a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav">Menu</button>
+      <nav id="primary-nav" class="nav" aria-label="Main navigation">
+        <a class="active" href="index.html">Home</a><a href="services.html">Services</a><a href="about.html">About</a><a href="contact.html">Contact</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <p class="eyebrow">A simple service directory · Practice project</p>
+          <h1>Find the service that fits <span class="gradient-text">your day.</span></h1>
+          <p class="hero-copy">Explore a clear list of sample services, compare estimated durations and prices, and view available time slots.</p>
+          <div class="hero-actions"><a class="btn btn-primary" href="services.html">Explore services <span aria-hidden="true">→</span></a><a class="text-link" href="about.html">How this demo works</a></div>
+          <div class="hero-note"><span class="status-dot"></span> Demonstration website using fictional practice data</div>
+        </div>
+        <div class="hero-panel" aria-label="ServiceHub summary">
+          <div class="panel-top"><span class="panel-label">SERVICE OVERVIEW</span><span class="panel-icon" aria-hidden="true">✦</span></div>
+          <div class="metric"><strong id="hero-count">24</strong><span>sample service records</span></div>
+          <div class="mini-bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          <div class="panel-foot"><span>Simple</span><span>Accessible</span><span>Responsive</span></div>
+        </div>
+      </div>
+    </section>
+    <section class="section">
+      <div class="container">
+        <div class="section-heading"><div><p class="eyebrow">Browse with confidence</p><h2>What you can do here</h2></div><a class="text-link" href="services.html">View all services →</a></div>
+        <div class="feature-grid">
+          <article class="feature-card"><span class="feature-icon" aria-hidden="true">⌕</span><h3>Explore options</h3><p>Browse all supplied sample records in one consistent layout.</p></article>
+          <article class="feature-card"><span class="feature-icon" aria-hidden="true">◷</span><h3>Compare details</h3><p>Review the duration, listed price and available slot for each record.</p></article>
+          <article class="feature-card"><span class="feature-icon" aria-hidden="true">✓</span><h3>Use accessible pages</h3><p>Navigate with a keyboard, clear labels and responsive layouts.</p></article>
+        </div>
+      </div>
+    </section>
+    <section class="section section-soft">
+      <div class="container cta-band"><div><p class="eyebrow">The supplied dataset</p><h2>24 fictional records, presented clearly.</h2><p>Names such as Sample A, Sample B and Sample C are kept exactly as supplied.</p></div><a class="btn btn-dark" href="services.html">Browse the directory <span aria-hidden="true">→</span></a></div>
+    </section>
+  </main>
+  <footer class="footer"><div class="container footer-inner"><a class="brand brand-footer" href="index.html"><span class="brand-mark">S</span><span>Service<span class="brand-accent">Hub</span></span></a><p>Fictional internship practice project · No real bookings are made.</p><span>© 2026 ServiceHub Demo</span></div></footer>
+</body>
+</html>
