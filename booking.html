@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ServiceHub - Booking Form</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+        
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f2f5fa;
+            color: #222;
+        }
+        
+        header {
+            background: #142b50;
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+        
+        .container {
+            max-width: 650px;
+            margin: 35px auto;
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px #00000015;
+        }
+        
+        h2 {
+            text-align: center;
+            color: #142b50;
+        }
+        
+        label {
+            display: block;
+            margin-top: 16px;
+            font-weight: bold;
+        }
+        
+        input,
+        select,
+        textarea {
+            width: 100%;
+            padding: 12px;
+            margin-top: 7px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            font-size: 15px;
+        }
+        
+        input:focus,
+        select:focus,
+        textarea:focus {
+            outline: 2px solid #477be8;
+        }
+        
+        .error {
+            color: #c62828;
+            font-size: 13px;
+            margin-top: 5px;
+        }
+        
+        button {
+            width: 100%;
+            margin-top: 25px;
+            padding: 14px;
+            background: #245dcc;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+        
+        button:hover {
+            background: #17469e;
+        }
+        
+        #result {
+            margin-top: 18px;
+            text-align: center;
+            font-weight: bold;
+        }
+        
+        @media (max-width: 600px) {
+            .container {
+                margin: 15px;
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h1>ServiceHub</h1>
+        <p>Book Your Service Online</p>
+    </header>
+
+    <div class="container">
+
+        <h2>Booking Form</h2>
+
+        <form id="bookingForm" novalidate>
+
+            <label for="name">Full Name</label>
+            <input type="text" id="name" placeholder="Enter your name">
+            <div class="error" id="nameError"></div>
+
+            <label for="email">Email Address</label>
+            <input type="email" id="email" placeholder="Enter your email">
+            <div class="error" id="emailError"></div>
+
+            <label for="phone">Phone Number</label>
+            <input type="tel" id="phone" placeholder="Enter 10 digit number">
+            <div class="error" id="phoneError"></div>
+
+            <label for="service">Select Service</label>
+            <select id="service">
+            <option value="">Choose a service</option>
+            <option value="Cleaning">Cleaning</option>
+            <option value="Plumbing">Plumbing</option>
+            <option value="Electrical">Electrical</option>
+            <option value="Other">Other</option>
+        </select>
+            <div class="error" id="serviceError"></div>
+
+            <label for="date">Booking Date</label>
+            <input type="date" id="date">
+            <div class="error" id="dateError"></div>
+
+            <label for="time">Booking Time</label>
+            <select id="time">
+            <option value="">Choose time</option>
+            <option value="09:00">09:00 AM</option>
+            <option value="11:00">11:00 AM</option>
+            <option value="15:30">03:30 PM</option>
+        </select>
+            <div class="error" id="timeError"></div>
+
+            <label for="message">Additional Details</label>
+            <textarea id="message" rows="4" placeholder="Write your requirements"></textarea>
+
+            <button type="submit">Submit Booking</button>
+
+            <div id="result" role="status" aria-live="polite"></div>
+
+        </form>
+
+    </div>
+
+    <script>
+        const form = document.getElementById("bookingForm");
+
+        const dateInput = document.getElementById("date");
+
+        dateInput.min = new Date().toLocaleDateString("en-CA");
+
+        form.addEventListener("submit", function(event) {
+
+            event.preventDefault();
+
+            const fields = [
+                "name", "email", "phone",
+                "service", "date", "time"
+            ];
+
+            fields.forEach(field => {
+                document.getElementById(field + "Error").textContent = "";
+            });
+
+            document.getElementById("result").textContent = "";
+
+            let valid = true;
+
+            const name = document.getElementById("name").value.trim();
+            const email = document.getElementById("email").value.trim();
+            const phone = document.getElementById("phone").value.trim();
+            const service = document.getElementById("service").value;
+            const date = dateInput.value;
+            const time = document.getElementById("time").value;
+
+            function showError(field, message) {
+                document.getElementById(field + "Error").textContent = message;
+                valid = false;
+            }
+
+            if (name.length < 3) {
+                showError("name", "Please enter at least 3 characters.");
+            }
+
+            if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+                showError("email", "Please enter a valid email address.");
+            }
+
+            if (!/^[0-9]{10}$/.test(phone)) {
+                showError("phone", "Enter a valid 10 digit phone number.");
+            }
+
+            if (!service) {
+                showError("service", "Please select a service.");
+            }
+
+            if (!date || date < dateInput.min) {
+                showError("date", "Please select today or a future date.");
+            }
+
+            if (!time) {
+                showError("time", "Please select a booking time.");
+            }
+
+            if (!valid) {
+                document.getElementById("result").textContent =
+                    "Please correct the errors above.";
+                document.getElementById("result").style.color = "#c62828";
+                return;
+            }
+
+            document.getElementById("result").textContent =
+                "Booking form submitted successfully!";
+
+            document.getElementById("result").style.color = "green";
+
+            form.reset();
+            dateInput.min = new Date().toLocaleDateString("en-CA");
+        });
+    </script>
+
+</body>
+
+</html>
