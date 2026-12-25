@@ -1,0 +1,5 @@
+test_id,test_case,expected,observed,pass_fail,evidence
+"T01","Normal input — list supplied services","Expected API response","HTTP 200: success=true, count=24","PASS","GET /api/services"
+"T02","Missing input — reject empty booking","Expected API response","HTTP 400: Required fields are missing.","PASS","POST /api/bookings"
+"T03","Constraint violation — reject unknown service ID","Expected API response","HTTP 400: Choose a service from the supplied service list.","PASS","POST /api/bookings"
+"T04","Valid booking — create mock booking","Expected API response","HTTP 201: Booking created in mock API.","PASS","POST /api/bookings"
